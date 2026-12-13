@@ -47,24 +47,9 @@
       }
     },
     {
-      "id": "maxivan",
-      "active": true,
-      "order": 4,
-      "name": "Maxivan",
-      "referenceModel": "Mercedes-Benz Sprinter",
-      "image": "/images/fleet/maxivan-sprinter.webp",
-      "passengers": 15,
-      "luggage": 8,
-      "transmission": "automatic",
-      "description": {
-        "es": "La opción para grupos grandes que viajan juntos.",
-        "en": "The choice for large groups traveling together."
-      }
-    },
-    {
       "id": "minivan",
       "active": true,
-      "order": 5,
+      "order": 4,
       "name": "Minivan",
       "referenceModel": "Kia Carnival",
       "image": "/images/fleet/minivan.webp",
@@ -74,6 +59,21 @@
       "description": {
         "es": "Práctica y espaciosa para viajar en familia o en grupo.",
         "en": "Practical and roomy for family or group travel."
+      }
+    },
+    {
+      "id": "maxivan",
+      "active": true,
+      "order": 5,
+      "name": "Maxivan",
+      "referenceModel": "Mercedes-Benz Sprinter",
+      "image": "/images/fleet/maxivan-sprinter.webp",
+      "passengers": 15,
+      "luggage": 8,
+      "transmission": "automatic",
+      "description": {
+        "es": "La opción para grupos grandes que viajan juntos.",
+        "en": "The choice for large groups traveling together."
       }
     }
   ]

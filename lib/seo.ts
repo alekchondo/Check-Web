@@ -21,7 +21,7 @@ export const CITY_SEO: Record<string, Record<Locale, CitySeo>> = {
       h1: "Car Rental in Orlando, Florida",
       intro: [
         "Landing at Orlando International Airport (MCO)? CHECK coordinates your vehicle delivery right at the airport, so you can skip the counter line and start your trip sooner.",
-        "Whether you're visiting the theme parks, attending a convention or exploring Central Florida with your family, choose from five categories with automatic transmission: Midsize, SUV, SUV Full Size, Maxivan and Minivan.",
+        "Whether you're visiting the theme parks, attending a convention or exploring Central Florida with your family, choose from five categories with automatic transmission: Midsize, SUV, SUV Full Size, Minivan and Maxivan.",
         "Tell us your dates and needs, and a real CHECK advisor will confirm price, availability and delivery details with you on WhatsApp.",
       ],
       keywords: ["car rental Orlando Florida", "airport car rental Orlando", "MCO car rental", "Orlando SUV rental", "Orlando minivan rental"],
@@ -33,7 +33,7 @@ export const CITY_SEO: Record<string, Record<Locale, CitySeo>> = {
       h1: "Alquiler de autos en Orlando, Florida",
       intro: [
         "¿Aterrizas en Orlando International Airport (MCO)? CHECK coordina la entrega de tu vehículo directamente en el aeropuerto, para que evites la fila del counter y empieces tu viaje antes.",
-        "Ya sea que visites los parques temáticos, asistas a una convención o recorras el centro de Florida en familia, elige entre cinco categorías con transmisión automática: Midsize, SUV, SUV Full Size, Maxivan y Minivan.",
+        "Ya sea que visites los parques temáticos, asistas a una convención o recorras el centro de Florida en familia, elige entre cinco categorías con transmisión automática: Midsize, SUV, SUV Full Size, Minivan y Maxivan.",
         "Cuéntanos tus fechas y necesidades, y un asesor real de CHECK te confirmará precio, disponibilidad y detalles de entrega por WhatsApp.",
       ],
       keywords: ["alquiler de autos Orlando", "renta de carros Orlando", "alquiler de carros aeropuerto Orlando", "car rental Orlando Florida"],
@@ -47,7 +47,7 @@ export const CITY_SEO: Record<string, Record<Locale, CitySeo>> = {
       h1: "Car Rental in Miami, Florida",
       intro: [
         "Arriving at Miami International Airport (MIA)? CHECK coordinates the delivery of your vehicle at the airport, so you avoid long rental-counter lines.",
-        "From the beaches to downtown and the drive down to the Keys, pick the category that fits your group: Midsize, SUV, SUV Full Size, Maxivan or Minivan, all with automatic transmission.",
+        "From the beaches to downtown and the drive down to the Keys, pick the category that fits your group: Midsize, SUV, SUV Full Size, Minivan or Maxivan, all with automatic transmission.",
         "Send us your trip details and a real CHECK advisor will confirm price, availability and terms with you on WhatsApp.",
       ],
       keywords: ["car rental Miami Florida", "airport car rental Miami", "MIA car rental", "Miami SUV rental", "Miami van rental"],
@@ -59,7 +59,7 @@ export const CITY_SEO: Record<string, Record<Locale, CitySeo>> = {
       h1: "Alquiler de autos en Miami, Florida",
       intro: [
         "¿Llegas a Miami International Airport (MIA)? CHECK coordina la entrega de tu vehículo en el aeropuerto para que evites las largas filas del counter.",
-        "De las playas al downtown y la ruta hacia los Cayos, elige la categoría ideal para tu grupo: Midsize, SUV, SUV Full Size, Maxivan o Minivan, todas con transmisión automática.",
+        "De las playas al downtown y la ruta hacia los Cayos, elige la categoría ideal para tu grupo: Midsize, SUV, SUV Full Size, Minivan o Maxivan, todas con transmisión automática.",
         "Envíanos los detalles de tu viaje y un asesor real de CHECK te confirmará precio, disponibilidad y condiciones por WhatsApp.",
       ],
       keywords: ["alquiler de autos Miami", "renta de carros Miami", "alquiler de carros aeropuerto Miami", "car rental Miami Florida"],
@@ -73,7 +73,7 @@ export const CITY_SEO: Record<string, Record<Locale, CitySeo>> = {
       h1: "Car Rental in Fort Lauderdale, Florida",
       intro: [
         "Flying into Fort Lauderdale-Hollywood International Airport (FLL)? CHECK coordinates your vehicle delivery at the airport so your trip starts without counter lines.",
-        "Whether you're heading to the beach, a cruise or a family visit in South Florida, choose Midsize, SUV, SUV Full Size, Maxivan or Minivan, all automatic.",
+        "Whether you're heading to the beach, a cruise or a family visit in South Florida, choose Midsize, SUV, SUV Full Size, Minivan or Maxivan, all automatic.",
         "Share your dates and needs and a real CHECK advisor will confirm price, availability and delivery details on WhatsApp.",
       ],
       keywords: ["car rental Fort Lauderdale Florida", "airport car rental Fort Lauderdale", "FLL car rental", "Fort Lauderdale minivan rental"],
@@ -85,7 +85,7 @@ export const CITY_SEO: Record<string, Record<Locale, CitySeo>> = {
       h1: "Alquiler de autos en Fort Lauderdale, Florida",
       intro: [
         "¿Aterrizas en Fort Lauderdale-Hollywood International Airport (FLL)? CHECK coordina la entrega de tu vehículo en el aeropuerto para que tu viaje comience sin filas en el counter.",
-        "Si vas a la playa, a un crucero o a visitar a la familia en el sur de Florida, elige Midsize, SUV, SUV Full Size, Maxivan o Minivan, todas automáticas.",
+        "Si vas a la playa, a un crucero o a visitar a la familia en el sur de Florida, elige Midsize, SUV, SUV Full Size, Minivan o Maxivan, todas automáticas.",
         "Comparte tus fechas y necesidades, y un asesor real de CHECK te confirmará precio, disponibilidad y detalles de entrega por WhatsApp.",
       ],
       keywords: ["alquiler de autos Fort Lauderdale", "renta de carros Fort Lauderdale", "alquiler de carros aeropuerto Fort Lauderdale", "car rental Fort Lauderdale Florida"],

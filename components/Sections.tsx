@@ -6,14 +6,35 @@ import { AssistantButton, QuoteButton } from "./ActionButtons";
 import { ChatIcon, CheckIcon, GearIcon, LuggageIcon, MailIcon, PhoneIcon, PinIcon, PlaneIcon, SocialIcon, UsersIcon, WhatsAppIcon, ChevronIcon } from "./icons";
 
 /* ---------------- HERO ---------------- */
-export function Hero({ t, cities, image }: { t: Dict; cities: City[]; image: string }) {
+type ContactInfo = { phoneDisplay: string; phoneE164: string; whatsapp: string; email: string };
+
+/** Fondo sobrio: degradado morado con una trama geométrica muy sutil (sin ilustraciones). Si se configura una fotografía real en site.json, se usa esa. */
+export function HeroBackground({ image }: { image?: string }) {
   return (
-    <section className="relative isolate overflow-hidden bg-brand-900 text-white" aria-labelledby="hero-title">
-      <Image src={image} alt="" fill priority sizes="100vw" className="-z-10 object-cover object-[70%_center]" />
-      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-brand-900/95 via-brand-900/75 to-brand-900/10" aria-hidden />
-      <div className="container-x flex min-h-[600px] flex-col justify-center py-16 sm:min-h-[680px] lg:py-24">
-        <div className="max-w-2xl">
-          <p className="mb-4 inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-xs font-bold uppercase tracking-widest text-lime-400 ring-1 ring-white/20">
+    <>
+      {image ? (
+        <>
+          <Image src={image} alt="" fill priority sizes="100vw" className="-z-10 object-cover object-[70%_center]" />
+          <div className="absolute inset-0 -z-10 bg-gradient-to-r from-brand-900/95 via-brand-900/80 to-brand-900/30" aria-hidden />
+        </>
+      ) : (
+        <div className="absolute inset-0 -z-10 bg-[radial-gradient(120%_90%_at_85%_10%,#4a2496_0%,#2d1462_45%,#1b0b3d_100%)]" aria-hidden>
+          <div className="absolute inset-0 opacity-[0.07] [background-image:linear-gradient(rgba(255,255,255,.9)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.9)_1px,transparent_1px)] [background-size:56px_56px] [mask-image:linear-gradient(to_bottom,black,transparent_85%)]" />
+          <div className="absolute -right-40 top-1/2 h-[520px] w-[520px] -translate-y-1/2 rounded-full border border-white/10" />
+          <div className="absolute -right-16 top-1/2 h-[300px] w-[300px] -translate-y-1/2 rounded-full border border-white/10" />
+        </div>
+      )}
+    </>
+  );
+}
+
+export function Hero({ t, cities, image, contact }: { t: Dict; cities: City[]; image?: string; contact: ContactInfo }) {
+  return (
+    <section className="relative isolate overflow-hidden text-white" aria-labelledby="hero-title">
+      <HeroBackground image={image} />
+      <div className="container-x grid items-center gap-12 py-16 lg:min-h-[640px] lg:grid-cols-[1.2fr_1fr] lg:py-20">
+        <div>
+          <p className="mb-5 inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-xs font-bold uppercase tracking-widest text-lime-400 ring-1 ring-white/20">
             <PinIcon width={14} height={14} /> Orlando · Miami · Fort Lauderdale
           </p>
           <h1 id="hero-title" className="font-display text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-6xl">
@@ -27,17 +48,31 @@ export function Hero({ t, cities, image }: { t: Dict; cities: City[]; image: str
               <ChatIcon /> {t.hero.assistant}
             </AssistantButton>
           </div>
-          <ul className="mt-8 grid gap-2 text-sm text-white/85 sm:grid-cols-3">
-            {[t.hero.trust1, t.hero.trust2, t.hero.trust3].map((x) => (
-              <li key={x} className="flex items-center gap-2">
-                <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-lime-500 text-brand-900"><CheckIcon width={12} height={12} /></span>
-                {x}
+        </div>
+
+        <aside className="rounded-3xl bg-white p-6 text-ink shadow-2xl shadow-black/30 sm:p-8" aria-labelledby="hero-card-title">
+          <p className="eyebrow">{t.hero.cardEyebrow}</p>
+          <h2 id="hero-card-title" className="mt-1 font-display text-2xl font-extrabold text-brand-900">{t.hero.cardTitle}</h2>
+          <ul className="mt-5 space-y-4">
+            {[t.hero.trust1, t.hero.cardPoint, t.hero.trust2, t.hero.trust3].map((x) => (
+              <li key={x} className="flex items-start gap-3">
+                <span className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-600 text-lime-400"><CheckIcon width={14} height={14} /></span>
+                <span className="font-medium text-ink">{x}</span>
               </li>
             ))}
           </ul>
-        </div>
+          <div className="mt-6 grid gap-3 border-t border-gray-100 pt-6 sm:grid-cols-2">
+            <a href={whatsappLink(undefined, contact.whatsapp)} target="_blank" rel="noopener noreferrer" className="btn-lime w-full">
+              <WhatsAppIcon /> WhatsApp
+            </a>
+            <a href={`tel:${contact.phoneE164}`} className="btn-outline w-full">
+              <PhoneIcon /> {t.hero.cardCall}
+            </a>
+          </div>
+          <p className="mt-4 text-center text-sm text-ink-soft">{contact.phoneDisplay}</p>
+        </aside>
       </div>
-      <div className="border-t border-white/10 bg-brand-900/80 backdrop-blur">
+      <div className="border-t border-white/10 bg-black/20">
         <div className="container-x grid grid-cols-1 divide-y divide-white/10 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
           {cities.map((c) => (
             <QuoteButton key={c.id} preset={{ city: c.id }} className="group flex items-center gap-3 py-4 sm:px-6 sm:first:pl-0">
@@ -104,13 +139,34 @@ function Spec({ icon, label, value, pending }: { icon: React.ReactNode; label: s
 }
 
 /* ---------------- AEROPUERTOS ---------------- */
-export function AirportDelivery({ t, cities, image }: { t: Dict; cities: City[]; image: string }) {
+export function AirportDelivery({ t, cities, image }: { t: Dict; cities: City[]; image?: string }) {
   return (
     <section id="aeropuertos" className="bg-brand-50 py-20 sm:py-24" aria-labelledby="airports-title">
       <div className="container-x grid items-center gap-12 lg:grid-cols-2">
-        <div className="relative aspect-[4/3] overflow-hidden rounded-3xl shadow-xl">
-          <Image src={image} alt={t.airports.eyebrow} fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" />
-        </div>
+        {image ? (
+          <div className="relative aspect-[4/3] overflow-hidden rounded-3xl shadow-xl">
+            <Image src={image} alt={t.airports.eyebrow} fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" />
+          </div>
+        ) : (
+          <div className="relative overflow-hidden rounded-3xl bg-brand-900 p-8 text-white shadow-xl sm:p-10">
+            <div className="absolute inset-0 opacity-[0.06] [background-image:linear-gradient(rgba(255,255,255,.9)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.9)_1px,transparent_1px)] [background-size:40px_40px]" aria-hidden />
+            <div className="relative">
+              <span className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-lime-500 text-brand-900"><PlaneIcon width={28} height={28} /></span>
+              <h3 className="mt-6 font-display text-2xl font-extrabold">{t.airports.panelTitle}</h3>
+              <ol className="mt-6 space-y-4">
+                {t.airports.panelItems.map((x, i) => (
+                  <li key={x} className="flex items-start gap-4">
+                    <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/25 font-display text-sm font-bold text-lime-400">{i + 1}</span>
+                    <span className="pt-1 text-white/90">{x}</span>
+                  </li>
+                ))}
+              </ol>
+              <p className="mt-8 flex items-start gap-3 rounded-2xl bg-white/10 p-4 text-sm text-white/85">
+                <CheckIcon width={18} height={18} className="mt-0.5 shrink-0 text-lime-400" /> {t.airports.panelNote}
+              </p>
+            </div>
+          </div>
+        )}
         <div>
           <span className="eyebrow">{t.airports.eyebrow}</span>
           <h2 id="airports-title" className="h-section">{t.airports.title}</h2>

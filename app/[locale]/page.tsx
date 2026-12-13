@@ -39,9 +39,9 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   return (
     <Shell locale={locale} t={t} altHref={`/${locale === "es" ? "en" : "es"}`}>
       <JsonLd locale={locale} pageUrl={`${siteUrl()}/${locale}`} />
-      <Hero t={t} cities={cities} image={site.images.hero} />
+      <Hero t={t} cities={cities} image={site.images.hero || undefined} contact={site.contact} />
       <Fleet t={t} vehicles={vehicles} locale={locale} />
-      <AirportDelivery t={t} cities={cities} image={site.images.airport} />
+      <AirportDelivery t={t} cities={cities} image={site.images.airport || undefined} />
       <HowItWorks t={t} />
       <QuoteSection locale={locale} />
       <Faq t={t} items={getFaq()} locale={locale} whatsapp={site.contact.whatsapp} />

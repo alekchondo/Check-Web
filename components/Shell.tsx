@@ -95,7 +95,7 @@ export function JsonLd({ locale, pageUrl, city }: { locale: Locale; pageUrl: str
     slogan: site.brand.slogan,
     url: base,
     logo: `${base}${site.brand.logo}`,
-    image: `${base}${site.images.hero}`,
+    image: `${base}${site.images.hero || "/og/og-es.jpg"}`,
     telephone: site.contact.phoneE164,
     email: site.contact.email,
     address: {

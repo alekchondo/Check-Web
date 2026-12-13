@@ -31,6 +31,10 @@ const es = {
     trust1: "Atención por asesores reales",
     trust2: "Entrega coordinada en aeropuerto",
     trust3: "Transmisión automática",
+    cardEyebrow: "Atención personalizada",
+    cardTitle: "Un asesor real te acompaña",
+    cardPoint: "Precio y disponibilidad confirmados por WhatsApp",
+    cardCall: "Llamar",
   },
   fleet: {
     eyebrow: "Nuestra flota",
@@ -52,6 +56,13 @@ const es = {
     body: "En CHECK coordinamos la entrega de tu vehículo directamente en el aeropuerto para que puedas comenzar tu viaje con mayor comodidad y sin complicaciones.",
     note: "Los detalles de cada entrega se coordinan y confirman directamente con un asesor.",
     cta: "Solicitar entrega en aeropuerto",
+    panelTitle: "Así coordinamos tu entrega",
+    panelItems: [
+      "Indícanos tu aeropuerto, fecha y hora de llegada.",
+      "Comparte tu número de vuelo (opcional), pasajeros y maletas.",
+      "Un asesor de CHECK te confirma por WhatsApp el punto y la hora de entrega.",
+    ],
+    panelNote: "Cada entrega se confirma de forma personal antes de tu viaje.",
   },
   how: {
     eyebrow: "Proceso",
@@ -217,6 +228,10 @@ const en: Dict = {
     trust1: "Real advisors, real answers",
     trust2: "Coordinated airport delivery",
     trust3: "Automatic transmission",
+    cardEyebrow: "Personal service",
+    cardTitle: "A real advisor by your side",
+    cardPoint: "Price and availability confirmed on WhatsApp",
+    cardCall: "Call",
   },
   fleet: {
     eyebrow: "Our fleet",
@@ -238,6 +253,13 @@ const en: Dict = {
     body: "At CHECK we coordinate your vehicle delivery right at the airport so you can start your trip more comfortably and hassle-free.",
     note: "Delivery details are coordinated and confirmed directly with an advisor.",
     cta: "Request airport delivery",
+    panelTitle: "How we coordinate your delivery",
+    panelItems: [
+      "Tell us your airport, arrival date and time.",
+      "Share your flight number (optional), passengers and bags.",
+      "A CHECK advisor confirms the delivery point and time on WhatsApp.",
+    ],
+    panelNote: "Every delivery is personally confirmed before your trip.",
   },
   how: {
     eyebrow: "Process",

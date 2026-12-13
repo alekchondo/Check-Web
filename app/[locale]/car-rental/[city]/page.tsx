@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getDict, isLocale, LOCALES } from "@/lib/i18n";
 import { getCities, getCity, getVehicles, site, siteUrl, type Locale } from "@/lib/content";
 import { CITY_SEO } from "@/lib/seo";
 import Shell, { JsonLd } from "@/components/Shell";
-import { Fleet, HowItWorks } from "@/components/Sections";
+import { Fleet, HeroBackground, HowItWorks } from "@/components/Sections";
 import QuoteSection from "@/components/QuoteSection";
 import { PlaneIcon } from "@/components/icons";
 
@@ -48,8 +47,7 @@ export default async function CityPage({ params }: { params: Params }) {
     <Shell locale={locale} t={t} altHref={`/${locale === "es" ? "en" : "es"}/car-rental/${city.id}`} anchorBase={`/${locale}`}>
       <JsonLd locale={locale} pageUrl={`${siteUrl()}/${locale}/car-rental/${city.id}`} city={city.name} />
       <section className="relative isolate overflow-hidden bg-brand-900 text-white">
-        <Image src={site.images.hero} alt="" fill priority sizes="100vw" className="-z-10 object-cover object-[70%_center]" />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-brand-900/95 via-brand-900/80 to-brand-900/20" aria-hidden />
+        <HeroBackground image={site.images.hero || undefined} />
         <div className="container-x py-16 sm:py-24">
           <nav aria-label="Breadcrumb" className="text-sm text-white/70">
             <Link href={`/${locale}`} className="hover:text-lime-400">{t.city.breadcrumbHome}</Link> / <span>{city.name}</span>

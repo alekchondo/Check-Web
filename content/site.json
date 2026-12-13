@@ -32,9 +32,9 @@
     "x": ""
   },
   "images": {
-    "_help": "Sustituye estas rutas por fotografías reales (colócalas en /public/images/...). Formatos recomendados: .jpg o .webp, 1600px de ancho para el hero.",
-    "hero": "/images/site/hero.svg",
-    "airport": "/images/site/airport.svg"
+    "_help": "Opcional. Déjalas vacías para usar el diseño sin fotografía. Si CHECK tiene fotografías reales y propias (por ejemplo, de sus vehículos o de una entrega), colócalas en /public/images/site/ y escribe aquí la ruta, p. ej. /images/site/portada.jpg (recomendado 1600 px de ancho).",
+    "hero": "",
+    "airport": ""
   },
   "cities": [
     {
