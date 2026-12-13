@@ -108,7 +108,7 @@ export function Fleet({ t, vehicles, locale }: { t: Dict; vehicles: VehicleCateg
               <div className="flex flex-1 flex-col p-5">
                 <h3 className="font-display text-xl font-extrabold text-ink">{v.name}</h3>
                 {v.referenceModel && <p className="text-sm font-semibold text-brand-600">{v.referenceModel} <span className="font-normal text-ink-soft">{t.fleet.orSimilar}</span></p>}
-                <p className="mt-1 text-sm text-ink-soft">{v.description[locale]}</p>
+                <p className="mt-1 flex-1 text-sm text-ink-soft">{v.description[locale]}</p>
                 <dl className="mt-4 space-y-2 text-sm">
                   <Spec icon={<UsersIcon />} label={t.fleet.passengers} value={v.passengers ?? t.fleet.toConfirm} pending={v.passengers == null} />
                   <Spec icon={<LuggageIcon />} label={t.fleet.luggage} value={v.luggage ?? t.fleet.toConfirm} pending={v.luggage == null} />
