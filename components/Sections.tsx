@@ -68,10 +68,11 @@ export function Fleet({ t, vehicles, locale }: { t: Dict; vehicles: VehicleCateg
           {vehicles.map((v) => (
             <li key={v.id} className="group flex flex-col overflow-hidden rounded-3xl border border-gray-200 bg-white shadow-sm transition hover:-translate-y-1 hover:border-brand-200 hover:shadow-xl">
               <div className="relative aspect-[5/3] bg-brand-50">
-                <Image src={v.image} alt={`${v.name} – CHECK`} fill sizes="(min-width:1280px) 20vw, (min-width:640px) 50vw, 100vw" className="object-cover" />
+                <Image src={v.image} alt={`${v.name}${v.referenceModel ? ` – ${v.referenceModel} ${t.fleet.orSimilar}` : ""} – CHECK`} fill sizes="(min-width:1280px) 20vw, (min-width:640px) 50vw, 100vw" className="object-cover" />
               </div>
               <div className="flex flex-1 flex-col p-5">
                 <h3 className="font-display text-xl font-extrabold text-ink">{v.name}</h3>
+                {v.referenceModel && <p className="text-sm font-semibold text-brand-600">{v.referenceModel} <span className="font-normal text-ink-soft">{t.fleet.orSimilar}</span></p>}
                 <p className="mt-1 text-sm text-ink-soft">{v.description[locale]}</p>
                 <dl className="mt-4 space-y-2 text-sm">
                   <Spec icon={<UsersIcon />} label={t.fleet.passengers} value={v.passengers ?? t.fleet.toConfirm} pending={v.passengers == null} />

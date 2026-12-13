@@ -90,3 +90,16 @@ test("guardarraíl bloquea precios y garantías en respuestas de IA", () => {
   const ok = "¡Perfecto! ¿Cuántas maletas llevarán?";
   assert.equal(sanitizeReply(ok, "es"), ok);
 });
+
+test("capacidades oficiales: recomendaciones esperadas", async () => {
+  const data = (await import("../content/vehicles.json", { with: { type: "json" } })).default as { categories: any[] };
+  const fleet = data.categories.filter((v) => v.active);
+  const pick = (p: number, b: number) => { const r = recommend(fleet, p, b); return r.status === "match" ? r.category.name : r.status; };
+  assert.equal(pick(2, 1), "Midsize");      // pareja con poco equipaje
+  assert.equal(pick(5, 3), "SUV");          // familia de 5
+  assert.equal(pick(6, 4), "SUV Full Size");
+  assert.equal(pick(4, 5), "Minivan");      // mucho equipaje
+  assert.equal(pick(8, 6), "Minivan");
+  assert.equal(pick(12, 8), "Maxivan");     // grupo numeroso
+  assert.equal(pick(16, 2), "no_fit");      // excede una sola categoría
+});

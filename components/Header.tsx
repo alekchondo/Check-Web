@@ -52,7 +52,7 @@ export default function Header({ locale, t, logo, whatsappHref, altHref, anchorB
     >
       <div className="container-x flex h-[72px] items-center justify-between gap-4">
         <Link href={`/${locale}`} className="shrink-0" aria-label="CHECK – inicio">
-          <Image src={logo.src} alt="CHECK" width={logo.width} height={logo.height} priority className="h-10 w-auto" />
+          <Image src={logo.src} alt="CHECK" width={logo.width} height={logo.height} priority className="h-11 w-auto sm:h-12" />
         </Link>
 
         <nav aria-label="Principal" className="hidden lg:block">

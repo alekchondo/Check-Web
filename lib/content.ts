@@ -22,6 +22,8 @@ export interface VehicleCategory {
   active: boolean;
   order: number;
   name: string;
+  /** modelo de referencia mostrado como "o similar" */
+  referenceModel?: string;
   image: string;
   /** null = dato aún no confirmado por CHECK */
   passengers: number | null;
@@ -57,8 +59,35 @@ export function getVehicles(): VehicleCategory[] {
     .sort((a, b) => a.order - b.order);
 }
 
+/** Respuestas que se generan desde la flota para que nunca contradigan vehicles.json. */
+function autoAnswer(id: string): Localized | null {
+  const vs = getVehicles();
+  const list = (fn: (v: VehicleCategory) => string | null) => vs.map(fn).filter(Boolean).join(". ");
+  if (id === "categories") {
+    return {
+      es: `${list((v) => `${v.name}${v.referenceModel ? ` (${v.referenceModel} o similar)` : ""}`)}. Los modelos son de referencia; el vehículo exacto lo confirma el asesor.`,
+      en: `${list((v) => `${v.name}${v.referenceModel ? ` (${v.referenceModel} or similar)` : ""}`)}. Models are for reference; the exact vehicle is confirmed by the advisor.`,
+    };
+  }
+  if (id === "passengers" && vs.every((v) => v.passengers != null)) {
+    return {
+      es: `${list((v) => `${v.name}: ${v.passengers} pasajeros`)}.`,
+      en: `${list((v) => `${v.name}: ${v.passengers} passengers`)}.`,
+    };
+  }
+  if (id === "luggage" && vs.every((v) => v.luggage != null)) {
+    return {
+      es: `${list((v) => `${v.name}: ${v.luggage} maletas`)}. Indica tu cantidad de maletas en el cotizador para que el asesor confirme la mejor opción.`,
+      en: `${list((v) => `${v.name}: ${v.luggage} bags`)}. Enter your number of bags in the quote form so the advisor can confirm the best option.`,
+    };
+  }
+  return null;
+}
+
 export function getFaq(): FaqItem[] {
-  return (faqJson.items as FaqItem[]).filter((f) => f.active);
+  return (faqJson.items as FaqItem[])
+    .filter((f) => f.active)
+    .map((f) => ({ ...f, answer: autoAnswer(f.id) ?? f.answer }));
 }
 
 export function getSocialLinks(): { network: string; url: string }[] {

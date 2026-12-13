@@ -4,10 +4,10 @@
     "name": "CHECK",
     "slogan": "Your trip begins with a CHECK.",
     "logo": "/brand/logo.svg",
-    "logoIsPlaceholder": true,
-    "logoWidth": 150,
-    "logoHeight": 44,
-    "_help": "Logo oficial: guarda el archivo original (sin modificar) en public/brand/ — por ejemplo public/brand/logo.png — y cambia 'logo' a '/brand/logo.png'. Ajusta logoWidth/logoHeight a las proporciones reales del archivo (p. ej. 500 x 190). Mientras logoIsPlaceholder sea true se usa un logo provisional."
+    "logoIsPlaceholder": false,
+    "logoWidth": 705,
+    "logoHeight": 208,
+    "_help": "logo.svg es una recreación vectorial fiel del logo oficial enviado por CHECK. Si dispones del archivo original (SVG o PNG con fondo transparente), guárdalo en public/brand/ y cambia 'logo' a su ruta, ajustando logoWidth/logoHeight a sus proporciones."
   },
   "contact": {
     "phoneDisplay": "+1 (321) 888-6390",
