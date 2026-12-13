@@ -51,7 +51,7 @@
       "active": true,
       "order": 4,
       "name": "Maxivan",
-      "referenceModel": "Ford Transit",
+      "referenceModel": "Mercedes-Benz Sprinter",
       "image": "/images/fleet/maxivan-sprinter.webp",
       "passengers": 15,
       "luggage": 8,
