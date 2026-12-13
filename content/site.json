@@ -1,0 +1,66 @@
+{
+  "_help": "Configuración general de CHECK. Edita este archivo para cambiar datos de contacto, redes sociales e imágenes sin tocar el código.",
+  "brand": {
+    "name": "CHECK",
+    "slogan": "Your trip begins with a CHECK.",
+    "logo": "/brand/logo.svg",
+    "logoIsPlaceholder": true,
+    "logoWidth": 150,
+    "logoHeight": 44,
+    "_help": "Logo oficial: guarda el archivo original (sin modificar) en public/brand/ — por ejemplo public/brand/logo.png — y cambia 'logo' a '/brand/logo.png'. Ajusta logoWidth/logoHeight a las proporciones reales del archivo (p. ej. 500 x 190). Mientras logoIsPlaceholder sea true se usa un logo provisional."
+  },
+  "contact": {
+    "phoneDisplay": "+1 (321) 888-6390",
+    "phoneE164": "+13218886390",
+    "whatsapp": "13218886390",
+    "email": "checkrentalusa@gmail.com"
+  },
+  "address": {
+    "street": "7466 Narcoossee Rd Suite 200G",
+    "city": "Orlando",
+    "region": "FL",
+    "postalCode": "32822",
+    "country": "US",
+    "full": "7466 Narcoossee Rd Suite 200G, Orlando, FL 32822, USA"
+  },
+  "social": {
+    "_help": "Pega la URL completa de cada red. Las que queden vacías no se muestran en la página.",
+    "instagram": "",
+    "facebook": "",
+    "tiktok": "",
+    "youtube": "",
+    "x": ""
+  },
+  "images": {
+    "_help": "Sustituye estas rutas por fotografías reales (colócalas en /public/images/...). Formatos recomendados: .jpg o .webp, 1600px de ancho para el hero.",
+    "hero": "/images/site/hero.svg",
+    "airport": "/images/site/airport.svg"
+  },
+  "cities": [
+    {
+      "id": "orlando",
+      "name": "Orlando",
+      "airport": {
+        "code": "MCO",
+        "name": "Orlando International Airport"
+      }
+    },
+    {
+      "id": "miami",
+      "name": "Miami",
+      "airport": {
+        "code": "MIA",
+        "name": "Miami International Airport"
+      }
+    },
+    {
+      "id": "fort-lauderdale",
+      "name": "Fort Lauderdale",
+      "airport": {
+        "code": "FLL",
+        "name": "Fort Lauderdale-Hollywood International Airport"
+      }
+    }
+  ],
+  "promotions": []
+}

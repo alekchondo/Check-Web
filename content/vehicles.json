@@ -1,0 +1,75 @@
+{
+  "_help": "Categorías de la flota. Para ocultar una categoría pon \"active\": false. Para cambiar el orden modifica \"order\". Las capacidades (passengers, luggage) están en null hasta que CHECK confirme los datos oficiales: mientras estén en null, la página muestra 'Consultar con un asesor' y la IA no las usa para recomendar.",
+  "categories": [
+    {
+      "id": "midsize",
+      "active": true,
+      "order": 1,
+      "name": "Midsize",
+      "image": "/images/fleet/midsize.svg",
+      "passengers": null,
+      "luggage": null,
+      "transmission": "automatic",
+      "description": {
+        "es": "Sedán cómodo y eficiente, ideal para recorrer la ciudad.",
+        "en": "A comfortable, efficient sedan, ideal for getting around town."
+      }
+    },
+    {
+      "id": "suv",
+      "active": true,
+      "order": 2,
+      "name": "SUV",
+      "image": "/images/fleet/suv.svg",
+      "passengers": null,
+      "luggage": null,
+      "transmission": "automatic",
+      "description": {
+        "es": "Espacio y versatilidad para familias y viajes por carretera.",
+        "en": "Space and versatility for families and road trips."
+      }
+    },
+    {
+      "id": "suv-full-size",
+      "active": true,
+      "order": 3,
+      "name": "SUV Full Size",
+      "image": "/images/fleet/suv-full-size.svg",
+      "passengers": null,
+      "luggage": null,
+      "transmission": "automatic",
+      "description": {
+        "es": "Máximo espacio y confort en una SUV de tamaño completo.",
+        "en": "Maximum space and comfort in a full-size SUV."
+      }
+    },
+    {
+      "id": "maxivan",
+      "active": true,
+      "order": 4,
+      "name": "Maxivan",
+      "image": "/images/fleet/maxivan.svg",
+      "passengers": null,
+      "luggage": null,
+      "transmission": "automatic",
+      "description": {
+        "es": "La opción para grupos grandes que viajan juntos.",
+        "en": "The choice for large groups traveling together."
+      }
+    },
+    {
+      "id": "minivan",
+      "active": true,
+      "order": 5,
+      "name": "Minivan",
+      "image": "/images/fleet/minivan.svg",
+      "passengers": null,
+      "luggage": null,
+      "transmission": "automatic",
+      "description": {
+        "es": "Práctica y espaciosa para viajar en familia o en grupo.",
+        "en": "Practical and roomy for family or group travel."
+      }
+    }
+  ]
+}

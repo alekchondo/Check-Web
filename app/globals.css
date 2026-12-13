@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+/* Paleta corporativa CHECK. Tomada del logo oficial (morado violeta + verde lima). */
+@theme {
+  --color-brand-50: #f4f0fc;
+  --color-brand-100: #e9e1f8;
+  --color-brand-200: #d2c2f1;
+  --color-brand-500: #7348cc;
+  --color-brand-600: #5a2db5;
+  --color-brand-700: #4a2496;
+  --color-brand-800: #3a1c77;
+  --color-brand-900: #24104d;
+  --color-lime-400: #b8f566;
+  --color-lime-500: #a4f03c;
+  --color-lime-600: #8bd424;
+  --color-ink: #2a2a30;
+  --color-ink-soft: #5d5b68;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-montserrat), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+body { color: var(--color-ink); background: #fff; -webkit-font-smoothing: antialiased; }
+
+@utility container-x { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
+@utility eyebrow { @apply inline-block text-xs font-bold uppercase tracking-[0.18em] text-brand-600; }
+@utility h-section { @apply mt-2 font-display text-3xl font-extrabold tracking-tight text-ink sm:text-4xl; }
+@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-center text-sm font-bold transition focus-visible:outline-none focus-visible:ring-4 disabled:opacity-60; min-height: 48px; }
+@utility btn-lime { @apply btn bg-lime-500 text-brand-900 shadow-sm hover:bg-lime-400 focus-visible:ring-lime-500/40; }
+@utility btn-brand { @apply btn bg-brand-600 text-white hover:bg-brand-700 focus-visible:ring-brand-500/40; }
+@utility btn-outline { @apply btn border-2 border-brand-600 text-brand-600 hover:bg-brand-50 focus-visible:ring-brand-500/30; }
+@utility btn-ghost-light { @apply btn border-2 border-white/40 text-white hover:bg-white/10 focus-visible:ring-white/30; }
+@utility field-label { @apply mb-1.5 block text-sm font-semibold text-ink; }
+@utility field {
+  @apply block w-full rounded-xl border border-gray-300 bg-white px-3.5 py-3 text-base text-ink shadow-sm outline-none transition placeholder:text-gray-400 focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15;
+  min-height: 48px;
+  &[aria-invalid="true"] { @apply border-red-500 focus:ring-red-500/15; }
+}
+@utility field-error { @apply mt-1 text-sm text-red-600; }
+
+dialog::backdrop { background: rgb(26 10 48 / 0.6); backdrop-filter: blur(2px); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
