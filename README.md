@@ -56,7 +56,7 @@ Todo se edita en archivos de `/content`, **sin tocar código**:
 
 | Pendiente | Dónde |
 |---|---|
-| **Logo oficial**: copiar el archivo original a `public/brand/` (p. ej. `logo.png`, ideal SVG o PNG con fondo transparente) y actualizar `brand.logo`, `logoWidth`, `logoHeight`; poner `logoIsPlaceholder: false`. | `content/site.json` |
+| **Logo oficial**: copiar el archivo original a `public/brand/` (p. ej. `logo.png`, ideal SVG o PNG con fondo transparente) y actualizar `brand.logo`, `logoWidth`, `logoHeight`. **Hecho**: logo oficial instalado (`logo-original.jpg` sin cambios + `logo.png` con fondo transparente). Pendiente opcional: versión SVG o de mayor resolución. | `content/site.json` |
 | **Capacidades de pasajeros y maletas** de cada categoría (hoy `null` → la web muestra "Consultar*" y la IA no recomienda por tamaño). | `content/vehicles.json` |
 | **Fotografías reales** de cada categoría, del hero y de la sección de aeropuertos (hoy son ilustraciones provisionales). | `public/images/...` + rutas en `vehicles.json` / `site.json` |
 | **Redes sociales** (las vacías no se muestran). | `content/site.json → social` |
