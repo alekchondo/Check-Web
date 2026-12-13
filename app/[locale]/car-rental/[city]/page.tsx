@@ -29,7 +29,8 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
       canonical: path,
       languages: { es: `/es/car-rental/${city}`, en: `/en/car-rental/${city}`, "x-default": `/es/car-rental/${city}` },
     },
-    openGraph: { title: seo.title, description: seo.description, url: `${siteUrl()}${path}`, siteName: "CHECK", type: "website", images: [{ url: site.images.hero }] },
+    openGraph: { title: seo.title, description: seo.description, url: `${siteUrl()}${path}`, siteName: "CHECK", type: "website", locale: locale === "es" ? "es_US" : "en_US", images: [{ url: `/og/og-${locale}.jpg`, width: 1200, height: 630, alt: "CHECK" }] },
+    twitter: { card: "summary_large_image", title: seo.title, description: seo.description, images: [`/og/og-${locale}.jpg`] },
   };
 }
 

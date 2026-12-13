@@ -20,6 +20,16 @@ export function rateLimit(key: string, max: number, windowMs: number): boolean {
   return true;
 }
 
+/** Como rateLimit, pero separando la consulta del registro: solo se cuentan los intentos fallidos. */
+export function failureLimiter(key: string, max: number, windowMs: number) {
+  const recent = () => (buckets.get(key) || []).filter((t) => Date.now() - t < windowMs);
+  return {
+    blocked: () => recent().length >= max,
+    fail: () => buckets.set(key, [...recent(), Date.now()]),
+    reset: () => buckets.delete(key),
+  };
+}
+
 export function clientIp(req: NextRequest): string | null {
   const fwd = req.headers.get("x-forwarded-for");
   if (fwd) return fwd.split(",")[0].trim();

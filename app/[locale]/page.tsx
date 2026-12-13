@@ -22,8 +22,9 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       siteName: "CHECK",
       locale: locale === "es" ? "es_US" : "en_US",
       type: "website",
-      images: [{ url: site.images.hero }],
+      images: [{ url: `/og/og-${locale}.jpg`, width: 1200, height: 630, alt: "CHECK – Your trip begins with a CHECK." }],
     },
+    twitter: { card: "summary_large_image", title: seo.title, description: seo.description, images: [`/og/og-${locale}.jpg`] },
   };
 }
 

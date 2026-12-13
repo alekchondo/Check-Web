@@ -5,3 +5,7 @@ node_modules
 data/*.db*
 next-env.d.ts
 *.tsbuildinfo
+
+# copias de seguridad
+check-web.zip
+check-web.bundle

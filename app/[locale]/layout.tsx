@@ -11,7 +11,7 @@ const montserrat = Montserrat({ subsets: ["latin"], weight: ["600", "700", "800"
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
   applicationName: "CHECK",
-  icons: { icon: "/icon.svg" },
+  icons: { icon: "/icon.svg", apple: "/apple-icon.png" },
   formatDetection: { telephone: true },
 };
 
