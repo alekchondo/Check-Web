@@ -52,7 +52,7 @@
       "order": 4,
       "name": "Maxivan",
       "referenceModel": "Ford Transit",
-      "image": "/images/fleet/maxivan.webp",
+      "image": "/images/fleet/maxivan-sprinter.webp",
       "passengers": 15,
       "luggage": 8,
       "transmission": "automatic",
