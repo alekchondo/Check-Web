@@ -28,7 +28,7 @@ export async function PATCH(req: NextRequest, ctx: { params: Promise<{ id: strin
   } catch {
     return NextResponse.json({ error: "bad_request" }, { status: 400 });
   }
-  const rec = getLeadStore().update(id, { status: patch.status, notes: patch.notes === "" ? null : patch.notes });
+  const rec = await getLeadStore().update(id, { status: patch.status, notes: patch.notes === "" ? null : patch.notes });
   if (!rec) return NextResponse.json({ error: "not_found" }, { status: 404 });
   return NextResponse.json(rec);
 }

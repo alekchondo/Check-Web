@@ -25,8 +25,20 @@ export default async function AdminPage() {
       </Centered>
     );
   }
-  const store = getLeadStore();
-  const initial = { ...store.list({ limit: 50, offset: 0 }), counts: store.counts() };
+  let initial;
+  try {
+    const store = getLeadStore();
+    initial = { ...(await store.list({ limit: 50, offset: 0 })), counts: await store.counts() };
+  } catch (err) {
+    console.error("admin_store_error", err);
+    return (
+      <Centered>
+        <p className="text-center text-sm text-ink-soft">
+          El panel está activo, pero falta conectar el almacenamiento de solicitudes (Upstash Redis en Vercel). Consulta la sección «Publicar en Vercel» del README.
+        </p>
+      </Centered>
+    );
+  }
   return <LeadsDashboard initial={initial} whatsappNumber={site.contact.whatsapp} />;
 }
 

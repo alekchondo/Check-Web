@@ -45,7 +45,7 @@ export async function POST(req: NextRequest) {
   const category = d.category && validCategories.includes(d.category) ? d.category : null;
 
   try {
-    const rec = getLeadStore().insert({
+    const rec = await getLeadStore().insert({
       source: body.source,
       locale: body.locale,
       name: d.name || null,

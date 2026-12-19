@@ -23,7 +23,7 @@ function cell(v: unknown): string {
 /** Descarga todas las solicitudes en CSV (se abre en Excel o Google Sheets). */
 export async function GET(req: NextRequest) {
   if (!isAdminRequest(req)) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
-  const { items } = getLeadStore().list({ limit: 100_000, offset: 0 });
+  const { items } = await getLeadStore().list({ limit: 100_000, offset: 0 });
   const lines = [COLS.map(([, h]) => cell(h)).join(","), ...items.map((r) => COLS.map(([k]) => cell(r[k])).join(","))];
   const date = new Date().toISOString().slice(0, 10);
   return new NextResponse("﻿" + lines.join("\r\n"), {

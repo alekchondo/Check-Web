@@ -1,9 +1,9 @@
 import "server-only";
 /**
  * Registro de solicitudes (leads).
- * Implementación actual: SQLite embebido (node:sqlite), sin dependencias nativas.
- * Para producción con varios servidores, implementa la misma interfaz LeadStore
- * sobre PostgreSQL (p. ej. Supabase/Neon) y cambia `getLeadStore()`.
+ * - En producción (Vercel): Upstash Redis por su API REST, si existen
+ *   KV_REST_API_URL + KV_REST_API_TOKEN (o UPSTASH_REDIS_REST_URL + UPSTASH_REDIS_REST_TOKEN).
+ * - En local: SQLite embebido (node:sqlite) en data/check.db.
  */
 import { DatabaseSync } from "node:sqlite";
 import fs from "node:fs";
@@ -48,10 +48,14 @@ export interface LeadQuery {
 export type NewLead = Omit<LeadRecord, "id" | "createdAt" | "status" | "notes" | "updatedAt">;
 
 export interface LeadStore {
-  insert(lead: NewLead): LeadRecord;
-  list(opts: LeadQuery): { total: number; items: LeadRecord[] };
-  counts(): Record<LeadStatus, number>;
-  update(id: string, patch: { status?: LeadStatus; notes?: string | null }): LeadRecord | null;
+  insert(lead: NewLead): Promise<LeadRecord>;
+  list(opts: LeadQuery): Promise<{ total: number; items: LeadRecord[] }>;
+  counts(): Promise<Record<LeadStatus, number>>;
+  update(id: string, patch: { status?: LeadStatus; notes?: string | null }): Promise<LeadRecord | null>;
+}
+
+function emptyCounts() {
+  return Object.fromEntries(LEAD_STATUSES.map((s) => [s, 0])) as Record<LeadStatus, number>;
 }
 
 const COLUMNS = [
@@ -86,7 +90,7 @@ class SqliteLeadStore implements LeadStore {
     if (!cols.includes("notes")) this.db.exec("ALTER TABLE leads ADD COLUMN notes TEXT");
     if (!cols.includes("updatedAt")) this.db.exec("ALTER TABLE leads ADD COLUMN updatedAt TEXT");
   }
-  insert(lead: NewLead): LeadRecord {
+  async insert(lead: NewLead): Promise<LeadRecord> {
     const rec: LeadRecord = {
       ...lead,
       id: crypto.randomUUID(),
@@ -102,7 +106,7 @@ class SqliteLeadStore implements LeadStore {
     stmt.run(...COLUMNS.map((c) => (rec[c] ?? null) as string | number | null));
     return rec;
   }
-  list({ limit, offset, status, q }: LeadQuery) {
+  async list({ limit, offset, status, q }: LeadQuery) {
     const where: string[] = [];
     const args: (string | number)[] = [];
     if (status) {
@@ -122,14 +126,14 @@ class SqliteLeadStore implements LeadStore {
       .map(toPlain);
     return { total, items };
   }
-  counts() {
+  async counts() {
     const out = Object.fromEntries(LEAD_STATUSES.map((s) => [s, 0])) as Record<LeadStatus, number>;
     for (const r of this.db.prepare("SELECT status, COUNT(*) AS n FROM leads GROUP BY status").all() as { status: LeadStatus; n: number }[]) {
       if (r.status in out) out[r.status] = r.n;
     }
     return out;
   }
-  update(id: string, patch: { status?: LeadStatus; notes?: string | null }) {
+  async update(id: string, patch: { status?: LeadStatus; notes?: string | null }) {
     const sets: string[] = [];
     const args: (string | null)[] = [];
     if (patch.status) {
@@ -152,12 +156,77 @@ class SqliteLeadStore implements LeadStore {
 
 let store: LeadStore | null = null;
 
+/** Upstash Redis por REST (sin dependencias). Pensado para el volumen de un negocio: hasta 5.000 solicitudes recientes en el panel. */
+class RedisLeadStore implements LeadStore {
+  constructor(private url: string, private token: string) {}
+  private async pipe(cmds: (string | number)[][]): Promise<unknown[]> {
+    const res = await fetch(`${this.url.replace(/\/$/, "")}/pipeline`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${this.token}`, "Content-Type": "application/json" },
+      body: JSON.stringify(cmds),
+      cache: "no-store",
+    });
+    if (!res.ok) throw new Error(`redis ${res.status}`);
+    const out = (await res.json()) as { result?: unknown; error?: string }[];
+    const err = out.find((r) => r.error);
+    if (err) throw new Error(`redis: ${err.error}`);
+    return out.map((r) => r.result);
+  }
+  private key(id: string) {
+    return `check:lead:${id}`;
+  }
+  private async all(): Promise<LeadRecord[]> {
+    const [ids] = (await this.pipe([["ZRANGE", "check:leads", 0, 4999, "REV"]])) as string[][];
+    const items: LeadRecord[] = [];
+    for (let i = 0; i < ids.length; i += 500) {
+      const chunk = ids.slice(i, i + 500);
+      const [vals] = (await this.pipe([["MGET", ...chunk.map((id) => this.key(id))]])) as (string | null)[][];
+      for (const v of vals) if (v) items.push(toPlain(JSON.parse(v)));
+    }
+    return items;
+  }
+  async insert(lead: NewLead) {
+    const rec: LeadRecord = { ...lead, id: crypto.randomUUID(), createdAt: new Date().toISOString(), status: "new", notes: null, updatedAt: null };
+    await this.pipe([
+      ["SET", this.key(rec.id), JSON.stringify(rec)],
+      ["ZADD", "check:leads", Date.now(), rec.id],
+    ]);
+    return toPlain(rec);
+  }
+  async list({ limit, offset, status, q }: LeadQuery) {
+    let items = await this.all();
+    if (status) items = items.filter((r) => r.status === status);
+    const needle = q?.trim().toLowerCase();
+    if (needle) items = items.filter((r) => [r.name, r.contact, r.flight, r.category].some((f) => f?.toLowerCase().includes(needle)));
+    return { total: items.length, items: items.slice(offset, offset + limit) };
+  }
+  async counts() {
+    const out = emptyCounts();
+    for (const r of await this.all()) if (r.status in out) out[r.status] += 1;
+    return out;
+  }
+  async update(id: string, patch: { status?: LeadStatus; notes?: string | null }) {
+    const [raw] = (await this.pipe([["GET", this.key(id)]])) as (string | null)[];
+    if (!raw) return null;
+    const rec = JSON.parse(raw) as LeadRecord;
+    if (patch.status) rec.status = patch.status;
+    if (patch.notes !== undefined) rec.notes = patch.notes;
+    rec.updatedAt = new Date().toISOString();
+    await this.pipe([["SET", this.key(id), JSON.stringify(rec)]]);
+    return toPlain(rec);
+  }
+}
+
 export function getLeadStore(): LeadStore {
   if (!store) {
+    const url = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
+    const token = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
+    if (url && token) return (store = new RedisLeadStore(url, token));
+    if (process.env.VERCEL) throw new Error("Falta configurar Upstash Redis (KV_REST_API_URL / KV_REST_API_TOKEN) en Vercel");
     const file = process.env.DATABASE_PATH || path.join(process.cwd(), "data", "check.db");
     store = new SqliteLeadStore(file);
   }
-  return store;
+  return store!;
 }
 
 export function hashIp(ip: string | null): string | null {

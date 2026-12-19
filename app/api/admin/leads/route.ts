@@ -26,7 +26,7 @@ export async function GET(req: NextRequest) {
   const q = (sp.get("q") || "").slice(0, 80);
   const store = getLeadStore();
   return NextResponse.json(
-    { ...store.list({ limit, offset, status, q }), counts: store.counts() },
+    { ...(await store.list({ limit, offset, status, q })), counts: await store.counts() },
     { headers: { "Cache-Control": "no-store" } },
   );
 }
