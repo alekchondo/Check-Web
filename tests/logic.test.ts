@@ -16,6 +16,12 @@ test("quoteSchema acepta datos válidos y convierte números", () => {
   assert.equal(r.luggage, 3);
 });
 
+test("quoteSchema exige maletas y pasajeros: vacío no cuenta como 0", () => {
+  assert.equal(quoteSchema.safeParse({ ...valid, luggage: "" }).success, false);
+  assert.equal(quoteSchema.safeParse({ ...valid, passengers: "" }).success, false);
+  assert.equal(quoteSchema.parse({ ...valid, luggage: "0" }).luggage, 0);
+});
+
 test("quoteSchema rechaza devolución anterior a la recogida", () => {
   const r = quoteSchema.safeParse({ ...valid, returnDate: "2027-01-19" });
   assert.equal(r.success, false);

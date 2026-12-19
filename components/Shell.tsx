@@ -8,7 +8,7 @@ import Header from "./Header";
 import Assistant from "./Assistant";
 
 /** Estructura común: encabezado, asistente, barra móvil y pie de página. */
-export default function Shell({ locale, t, altHref, anchorBase = "", children }: { locale: Locale; t: Dict; altHref: string; anchorBase?: string; children: React.ReactNode }) {
+export default function Shell({ locale, t, altHref, anchorBase = "", quoteOnPage = !anchorBase, children }: { locale: Locale; t: Dict; altHref: string; anchorBase?: string; quoteOnPage?: boolean; children: React.ReactNode }) {
   const c = site.contact;
   const wa = whatsappLink(undefined, c.whatsapp);
   return (
@@ -23,6 +23,7 @@ export default function Shell({ locale, t, altHref, anchorBase = "", children }:
         whatsappHref={wa}
         altHref={altHref}
         anchorBase={anchorBase}
+        quoteOnPage={quoteOnPage}
       />
       <main id="main">{children}</main>
       <Footer locale={locale} t={t} />
@@ -32,7 +33,7 @@ export default function Shell({ locale, t, altHref, anchorBase = "", children }:
       <nav aria-label={t.contact.title} className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-3 border-t border-gray-200 bg-white pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_20px_rgba(0,0,0,0.06)] md:hidden">
         <a href={`tel:${c.phoneE164}`} className="flex h-16 flex-col items-center justify-center gap-0.5 text-xs font-bold text-ink"><PhoneIcon /> {t.mobile.call}</a>
         <a href={wa} target="_blank" rel="noopener noreferrer" className="flex h-16 flex-col items-center justify-center gap-0.5 bg-lime-500 text-xs font-bold text-brand-900"><WhatsAppIcon /> {t.mobile.whatsapp}</a>
-        <a href={`${anchorBase}#cotizar`} className="flex h-16 flex-col items-center justify-center gap-0.5 text-xs font-bold text-brand-600">
+        <a href={`${quoteOnPage ? "" : anchorBase}#cotizar`} className="flex h-16 flex-col items-center justify-center gap-0.5 text-xs font-bold text-brand-600">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><path d="M9 11l3 3L22 4" /><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" /></svg>
           {t.mobile.quote}
         </a>
