@@ -29,7 +29,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   return (
-    <html lang={locale} className={`${inter.variable} ${montserrat.variable}`}>
+    <html lang={locale} className={`${inter.variable} ${montserrat.variable}`} data-scroll-behavior="smooth">
       <body className="font-sans">{children}</body>
     </html>
   );
