@@ -44,7 +44,7 @@ export default async function CityPage({ params }: { params: Params }) {
   const others = getCities().filter((c) => c.id !== city.id);
 
   return (
-    <Shell locale={locale} t={t} altHref={`/${locale === "es" ? "en" : "es"}/car-rental/${city.id}`} anchorBase={`/${locale}`}>
+    <Shell locale={locale} t={t} altHref={`/${locale === "es" ? "en" : "es"}/car-rental/${city.id}`} anchorBase={`/${locale}`} quoteOnPage>
       <JsonLd locale={locale} pageUrl={`${siteUrl()}/${locale}/car-rental/${city.id}`} city={city.name} />
       <section className="relative isolate overflow-hidden bg-brand-900 text-white">
         <HeroBackground image={site.images.hero || undefined} />

@@ -18,6 +18,13 @@ const clean = (max: number) =>
     // elimina caracteres de control para evitar inyección en mensajes/registros
     .transform((s) => s.replace(/[\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " "));
 
+/** Número obligatorio: un campo vacío cuenta como faltante (no como 0). */
+const requiredNumber = (min: number, max: number) =>
+  z.preprocess(
+    (v) => (v === "" || v === null || v === undefined ? undefined : v),
+    z.coerce.number().int().min(min).max(max),
+  );
+
 export const quoteSchema = z
   .object({
     pickupCity: z.enum(CITY_IDS),
@@ -28,8 +35,8 @@ export const quoteSchema = z
     returnAirport: z.enum(AIRPORT_CODES),
     returnDate: dateStr,
     returnTime: timeStr,
-    passengers: z.coerce.number().int().min(1).max(30),
-    luggage: z.coerce.number().int().min(0).max(40),
+    passengers: requiredNumber(1, 30),
+    luggage: requiredNumber(0, 40),
     category: clean(40).optional().default(""),
     name: clean(80).pipe(z.string().min(2)),
     contact: clean(120).optional().default(""),

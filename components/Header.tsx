@@ -16,9 +16,11 @@ interface Props {
   altHref: string;
   /** en páginas internas, las anclas apuntan a la portada */
   anchorBase?: string;
+  /** la página tiene su propio cotizador (#cotizar): los botones de cotizar se quedan en ella */
+  quoteOnPage?: boolean;
 }
 
-export default function Header({ locale, t, logo, whatsappHref, altHref, anchorBase = "" }: Props) {
+export default function Header({ locale, t, logo, whatsappHref, altHref, anchorBase = "", quoteOnPage = !anchorBase }: Props) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -81,7 +83,7 @@ export default function Header({ locale, t, logo, whatsappHref, altHref, anchorB
           <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="hidden h-11 items-center gap-2 rounded-full px-3 text-sm font-bold text-brand-600 hover:bg-brand-50 md:inline-flex">
             <WhatsAppIcon /> <span className="hidden xl:inline">+1 (321) 888-6390</span>
           </a>
-          {anchorBase ? (
+          {!quoteOnPage ? (
             <a href={`${anchorBase}#cotizar`} className="btn-lime hidden sm:inline-flex">{t.nav.quote}</a>
           ) : (
             <QuoteButton className="btn-lime hidden sm:inline-flex">{t.nav.quote}</QuoteButton>
@@ -112,7 +114,7 @@ export default function Header({ locale, t, logo, whatsappHref, altHref, anchorB
                 </li>
               ))}
             </ul>
-            <a href={`${anchorBase}#cotizar`} onClick={() => setOpen(false)} className="btn-lime mt-6 w-full">
+            <a href={`${quoteOnPage ? "" : anchorBase}#cotizar`} onClick={() => setOpen(false)} className="btn-lime mt-6 w-full">
               {t.hero.cta}
             </a>
             <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="btn-outline mt-3 w-full">
