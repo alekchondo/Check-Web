@@ -97,5 +97,7 @@ export function getSocialLinks(): { network: string; url: string }[] {
 }
 
 export function siteUrl(): string {
-  return (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, "");
+  // En Vercel, si aún no hay dominio propio configurado, se usa la dirección de producción de Vercel.
+  const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+  return (process.env.NEXT_PUBLIC_SITE_URL || (vercel ? `https://${vercel}` : "http://localhost:3000")).replace(/\/$/, "");
 }
