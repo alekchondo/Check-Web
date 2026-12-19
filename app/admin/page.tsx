@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { notFound } from "next/navigation";
 import { adminEnabled, isAdminSession } from "@/lib/admin-auth";
 import { getLeadStore } from "@/lib/db";
 import { site } from "@/lib/content";
@@ -8,16 +9,8 @@ import LeadsDashboard from "@/components/admin/LeadsDashboard";
 export const dynamic = "force-dynamic";
 
 export default async function AdminPage() {
-  if (!adminEnabled()) {
-    return (
-      <Centered>
-        <h1 className="font-display text-xl font-extrabold text-ink">Panel desactivado</h1>
-        <p className="mt-2 text-sm text-ink-soft">
-          Para activarlo, configura en el servidor la variable <code className="rounded bg-gray-100 px-1">ADMIN_TOKEN</code> con una contraseña de al menos 32 caracteres y reinicia la aplicación.
-        </p>
-      </Centered>
-    );
-  }
+  // Sin ADMIN_TOKEN el panel no existe: se responde como página no encontrada.
+  if (!adminEnabled()) notFound();
   if (!(await isAdminSession())) {
     return (
       <Centered>

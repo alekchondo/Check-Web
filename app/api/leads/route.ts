@@ -4,6 +4,7 @@ import { quoteSchema, draftSchema } from "@/lib/quote";
 import { getLeadStore, hashIp } from "@/lib/db";
 import { clientIp, rateLimit, readJson, sameOrigin } from "@/lib/security";
 import { getVehicles } from "@/lib/content";
+import { adminEnabled } from "@/lib/admin-auth";
 
 export const runtime = "nodejs";
 
@@ -16,6 +17,8 @@ const envelope = z.object({
 });
 
 export async function POST(req: NextRequest) {
+  // Sin panel (ADMIN_TOKEN) no se guardan datos de visitantes: el cliente continúa a WhatsApp igual.
+  if (!adminEnabled()) return NextResponse.json({ ok: true, stored: false });
   if (!sameOrigin(req)) return NextResponse.json({ ok: false, error: "forbidden" }, { status: 403 });
 
   const ip = clientIp(req);
