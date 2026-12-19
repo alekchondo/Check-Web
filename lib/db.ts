@@ -1,7 +1,9 @@
 import "server-only";
 /**
  * Registro de solicitudes (leads).
- * - En producción (Vercel): Upstash Redis por su API REST, si existen
+ * - En producción (Vercel): Vercel Blob privado, si existe BLOB_READ_WRITE_TOKEN
+ *   (una solicitud = un archivo JSON en leads/).
+ * - Alternativa: Upstash Redis por su API REST, si existen
  *   KV_REST_API_URL + KV_REST_API_TOKEN (o UPSTASH_REDIS_REST_URL + UPSTASH_REDIS_REST_TOKEN).
  * - En local: SQLite embebido (node:sqlite) en data/check.db.
  */
@@ -9,6 +11,7 @@ import { DatabaseSync } from "node:sqlite";
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
+import { get as blobGet, list as blobList, put as blobPut } from "@vercel/blob";
 
 export interface LeadRecord {
   id: string;
@@ -217,12 +220,74 @@ class RedisLeadStore implements LeadStore {
   }
 }
 
+/** Vercel Blob privado: cada solicitud es leads/<id>.json. Lecturas sin caché para ver siempre el último estado. */
+class BlobLeadStore implements LeadStore {
+  private path(id: string) {
+    return `leads/${id}.json`;
+  }
+  private async read(pathname: string): Promise<LeadRecord | null> {
+    const r = await blobGet(pathname, { access: "private", useCache: false });
+    if (!r || !r.stream) return null;
+    return JSON.parse(await new Response(r.stream).text()) as LeadRecord;
+  }
+  private async write(rec: LeadRecord) {
+    await blobPut(this.path(rec.id), JSON.stringify(rec), {
+      access: "private",
+      contentType: "application/json",
+      addRandomSuffix: false,
+      allowOverwrite: true,
+    });
+  }
+  private async all(): Promise<LeadRecord[]> {
+    const paths: string[] = [];
+    let cursor: string | undefined;
+    do {
+      const page = await blobList({ prefix: "leads/", limit: 1000, cursor });
+      paths.push(...page.blobs.map((b) => b.pathname));
+      cursor = page.hasMore ? page.cursor : undefined;
+    } while (cursor && paths.length < 5000);
+    const items: LeadRecord[] = [];
+    for (let i = 0; i < paths.length; i += 25) {
+      const batch = await Promise.all(paths.slice(i, i + 25).map((p) => this.read(p).catch(() => null)));
+      for (const r of batch) if (r) items.push(r);
+    }
+    return items.sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+  }
+  async insert(lead: NewLead) {
+    const rec: LeadRecord = { ...lead, id: crypto.randomUUID(), createdAt: new Date().toISOString(), status: "new", notes: null, updatedAt: null };
+    await this.write(rec);
+    return toPlain(rec);
+  }
+  async list({ limit, offset, status, q }: LeadQuery) {
+    let items = await this.all();
+    if (status) items = items.filter((r) => r.status === status);
+    const needle = q?.trim().toLowerCase();
+    if (needle) items = items.filter((r) => [r.name, r.contact, r.flight, r.category].some((f) => f?.toLowerCase().includes(needle)));
+    return { total: items.length, items: items.slice(offset, offset + limit).map(toPlain) };
+  }
+  async counts() {
+    const out = emptyCounts();
+    for (const r of await this.all()) if (r.status in out) out[r.status] += 1;
+    return out;
+  }
+  async update(id: string, patch: { status?: LeadStatus; notes?: string | null }) {
+    const rec = await this.read(this.path(id)).catch(() => null);
+    if (!rec) return null;
+    if (patch.status) rec.status = patch.status;
+    if (patch.notes !== undefined) rec.notes = patch.notes;
+    rec.updatedAt = new Date().toISOString();
+    await this.write(rec);
+    return toPlain(rec);
+  }
+}
+
 export function getLeadStore(): LeadStore {
   if (!store) {
+    if (process.env.BLOB_READ_WRITE_TOKEN) return (store = new BlobLeadStore());
     const url = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
     const token = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
     if (url && token) return (store = new RedisLeadStore(url, token));
-    if (process.env.VERCEL) throw new Error("Falta configurar Upstash Redis (KV_REST_API_URL / KV_REST_API_TOKEN) en Vercel");
+    if (process.env.VERCEL) throw new Error("Falta conectar el almacenamiento de solicitudes (Vercel Blob o Upstash Redis) en Vercel");
     const file = process.env.DATABASE_PATH || path.join(process.cwd(), "data", "check.db");
     store = new SqliteLeadStore(file);
   }

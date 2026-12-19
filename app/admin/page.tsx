@@ -34,7 +34,7 @@ export default async function AdminPage() {
     return (
       <Centered>
         <p className="text-center text-sm text-ink-soft">
-          El panel está activo, pero falta conectar el almacenamiento de solicitudes (Upstash Redis en Vercel). Consulta la sección «Publicar en Vercel» del README.
+          El panel está activo, pero falta conectar el almacenamiento de solicitudes (Vercel Blob) en el proyecto de Vercel. Consulta la sección «Publicar en Vercel» del README.
         </p>
       </Centered>
     );
