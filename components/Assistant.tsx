@@ -225,7 +225,17 @@ export default function Assistant({ t, locale, cities, vehicles, whatsapp, phone
         );
       case "pickupDate":
       case "returnDate":
-        return <ValueInput key={step} type="date" min={step === "returnDate" ? draft.pickupDate ?? today() : today()} onDone={(v) => answerGuided(formatDate(v, locale), { [step]: v }, step)} label={A.next} />;
+        return (
+          <ValueInput
+            key={step}
+            type="date"
+            min={step === "returnDate" ? draft.pickupDate ?? today() : today()}
+            onDone={(v) => answerGuided(formatDate(v, locale), { [step]: v }, step)}
+            label={A.next}
+            fieldLabel={question(step) ?? A.next}
+            errorText={step === "returnDate" ? A.invalid.returnDate : A.invalid.date}
+          />
+        );
       case "pickupTime":
       case "returnTime":
         return (
@@ -235,12 +245,14 @@ export default function Assistant({ t, locale, cities, vehicles, whatsapp, phone
             validate={(v) => step !== "returnTime" || draft.returnDate !== draft.pickupDate || !draft.pickupTime || v > draft.pickupTime}
             onDone={(v) => answerGuided(formatTime(v, locale), { [step]: v }, step)}
             label={A.next}
+            fieldLabel={question(step) ?? A.next}
+            errorText={(v) => (v && step === "returnTime" ? A.invalid.returnTime : A.invalid.time)}
           />
         );
       case "passengers":
-        return <ValueInput key={step} type="number" min="1" max="30" onDone={(v) => answerGuided(v, { passengers: Number(v) }, step)} label={A.next} />;
+        return <ValueInput key={step} type="number" min="1" max="30" onDone={(v) => answerGuided(v, { passengers: Number(v) }, step)} label={A.next} fieldLabel={A.guided.passengers} errorText={A.invalid.number.replace("{min}", "1").replace("{max}", "30")} />;
       case "luggage":
-        return <ValueInput key={step} type="number" min="0" max="40" onDone={(v) => answerGuided(v, { luggage: Number(v) }, step)} label={A.next} />;
+        return <ValueInput key={step} type="number" min="0" max="40" onDone={(v) => answerGuided(v, { luggage: Number(v) }, step)} label={A.next} fieldLabel={A.guided.luggage} errorText={A.invalid.number.replace("{min}", "0").replace("{max}", "40")} />;
       case "category":
         return (
           <div className="flex flex-wrap gap-2">
@@ -300,7 +312,7 @@ export default function Assistant({ t, locale, cities, vehicles, whatsapp, phone
             {messages.map((m, i) => (
               <div key={i} className={`flex ${m.role === "user" ? "justify-end" : "justify-start"}`}>
                 <p className={`max-w-[85%] whitespace-pre-wrap rounded-2xl px-4 py-2.5 text-sm leading-relaxed ${m.role === "user" ? "rounded-br-sm bg-brand-600 text-white" : "rounded-bl-sm bg-white text-ink shadow-sm"}`}>
-                  {m.content}
+                  {i === 0 && m.role === "assistant" && mode === "guided" && m.content === A.greeting ? A.greetingGuided : m.content}
                 </p>
               </div>
             ))}
@@ -325,7 +337,7 @@ export default function Assistant({ t, locale, cities, vehicles, whatsapp, phone
                   </div>
                 )}
                 {!rec.category && <p className="mt-3 text-sm text-ink-soft">{rec.reason}</p>}
-                <p className="mt-3 text-xs text-ink-soft">{A.advisorNote} {t.summary.disclaimer}</p>
+                <p className="mt-3 text-xs text-ink-soft">{t.summary.disclaimer}</p>
                 <a
                   href={whatsappLink(waMessage, whatsapp)}
                   target="_blank"
@@ -403,7 +415,7 @@ function summaryRows(d: QuoteDraft, locale: Locale, t: Dict): [string, string][]
   return rows.filter((r): r is [string, string] => Boolean(r[1]));
 }
 
-function ValueInput({ type, min, max, onDone, label, validate }: { type: string; min?: string; max?: string; onDone: (v: string) => void; label: string; validate?: (v: string) => boolean }) {
+function ValueInput({ type, min, max, onDone, label, fieldLabel, errorText, validate }: { type: string; min?: string; max?: string; onDone: (v: string) => void; label: string; fieldLabel: string; errorText: string | ((v: string) => string); validate?: (v: string) => boolean }) {
   const [v, setV] = useState("");
   const [bad, setBad] = useState(false);
   const ok = (val: string) => {
@@ -415,9 +427,11 @@ function ValueInput({ type, min, max, onDone, label, validate }: { type: string;
     if (type === "date" && min && val < min) return false;
     return validate ? validate(val) : true;
   };
+  const errorId = `assistant-${type}-error`;
   return (
     <form
-      className="flex gap-2"
+      noValidate
+      className="flex flex-wrap gap-2"
       onSubmit={(e) => {
         e.preventDefault();
         if (ok(v)) onDone(v);
@@ -433,10 +447,16 @@ function ValueInput({ type, min, max, onDone, label, validate }: { type: string;
         onChange={(e) => { setV(e.target.value); setBad(false); }}
         className="field flex-1 py-2"
         aria-invalid={bad || undefined}
-        aria-label={label}
+        aria-label={fieldLabel}
+        aria-describedby={bad ? errorId : undefined}
         autoFocus
       />
       <button type="submit" className="btn-brand px-4 py-2">{label}</button>
+      {bad && (
+        <p id={errorId} role="alert" className="field-error w-full">
+          {typeof errorText === "function" ? errorText(v) : errorText}
+        </p>
+      )}
     </form>
   );
 }

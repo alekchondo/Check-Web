@@ -19,6 +19,10 @@ const es = {
     contact: "Contacto",
     menu: "Menú",
     close: "Cerrar",
+    home: "CHECK – inicio",
+    mainNav: "Principal",
+    mobileNav: "Menú del celular",
+    breadcrumb: "Ruta de navegación",
   },
   hero: {
     title: "Your trip begins with a CHECK.",
@@ -134,6 +138,8 @@ const es = {
     subtitle: "Te ayudo a elegir vehículo y preparar tu cotización",
     greeting:
       "¡Hola! Bienvenido a CHECK. Estoy aquí para ayudarte a encontrar el vehículo ideal para tu viaje por Florida. ¿En cuál ciudad aterrizarás y para qué fechas necesitas tu vehículo?",
+    greetingGuided:
+      "¡Hola! Bienvenido a CHECK. Te haré unas preguntas rápidas para preparar tu cotización y recomendarte el vehículo ideal.",
     placeholder: "Escribe tu mensaje…",
     send: "Enviar",
     thinking: "Escribiendo…",
@@ -146,6 +152,13 @@ const es = {
     restart: "Empezar de nuevo",
     skip: "Omitir",
     next: "Continuar",
+    invalid: {
+      date: "Elige una fecha de hoy en adelante.",
+      returnDate: "La devolución debe ser el mismo día de la recogida o después.",
+      time: "Elige una hora.",
+      returnTime: "La hora de devolución debe ser después de la hora de recogida.",
+      number: "Escribe un número entero entre {min} y {max}.",
+    },
     guided: {
       city: "¿En qué ciudad aterrizarás?",
       pickupDate: "¿Qué día necesitas recoger el vehículo?",
@@ -163,6 +176,12 @@ const es = {
       no: "No, en otro",
       noPreference: "Recomiéndame",
     },
+  },
+  notFound: {
+    title: "No encontramos esta página",
+    body: "Puede que el enlace esté mal escrito o que la página ya no exista. Desde el inicio puedes ver la flota y pedir tu cotización.",
+    home: "Ir al inicio",
+    whatsapp: "Escribir por WhatsApp",
   },
   contact: {
     eyebrow: "Contacto",
@@ -216,6 +235,10 @@ const en: Dict = {
     contact: "Contact",
     menu: "Menu",
     close: "Close",
+    home: "CHECK – home",
+    mainNav: "Main",
+    mobileNav: "Mobile menu",
+    breadcrumb: "Breadcrumb",
   },
   hero: {
     title: "Your trip begins with a CHECK.",
@@ -331,6 +354,8 @@ const en: Dict = {
     subtitle: "I'll help you choose a vehicle and prepare your quote",
     greeting:
       "Hi! Welcome to CHECK. I'm here to help you find the ideal vehicle for your Florida trip. Which city will you land in, and what dates do you need your vehicle?",
+    greetingGuided:
+      "Hi! Welcome to CHECK. I'll ask you a few quick questions to prepare your quote and recommend the ideal vehicle.",
     placeholder: "Type your message…",
     send: "Send",
     thinking: "Typing…",
@@ -343,6 +368,13 @@ const en: Dict = {
     restart: "Start over",
     skip: "Skip",
     next: "Continue",
+    invalid: {
+      date: "Choose a date from today onward.",
+      returnDate: "The return must be on the pick-up day or later.",
+      time: "Choose a time.",
+      returnTime: "The return time must be after the pick-up time.",
+      number: "Enter a whole number between {min} and {max}.",
+    },
     guided: {
       city: "Which city will you land in?",
       pickupDate: "What day do you need to pick up the vehicle?",
@@ -360,6 +392,12 @@ const en: Dict = {
       no: "No, a different one",
       noPreference: "Recommend one",
     },
+  },
+  notFound: {
+    title: "We couldn't find this page",
+    body: "The link may be mistyped or the page may no longer exist. From the home page you can see the fleet and request your quote.",
+    home: "Go to home page",
+    whatsapp: "Message us on WhatsApp",
   },
   contact: {
     eyebrow: "Contact",

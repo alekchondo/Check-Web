@@ -21,6 +21,7 @@ export default function Shell({ locale, t, altHref, anchorBase = "", quoteOnPage
         t={t}
         logo={{ src: site.brand.logo, width: site.brand.logoWidth, height: site.brand.logoHeight }}
         whatsappHref={wa}
+        phoneDisplay={c.phoneDisplay}
         altHref={altHref}
         anchorBase={anchorBase}
         quoteOnPage={quoteOnPage}
