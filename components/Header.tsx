@@ -12,6 +12,8 @@ interface Props {
   t: Dict;
   logo: { src: string; width: number; height: number };
   whatsappHref: string;
+  /** teléfono tal como se muestra (de content/site.json) */
+  phoneDisplay: string;
   /** ruta equivalente en el otro idioma */
   altHref: string;
   /** en páginas internas, las anclas apuntan a la portada */
@@ -20,7 +22,7 @@ interface Props {
   quoteOnPage?: boolean;
 }
 
-export default function Header({ locale, t, logo, whatsappHref, altHref, anchorBase = "", quoteOnPage = !anchorBase }: Props) {
+export default function Header({ locale, t, logo, whatsappHref, phoneDisplay, altHref, anchorBase = "", quoteOnPage = !anchorBase }: Props) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -53,11 +55,11 @@ export default function Header({ locale, t, logo, whatsappHref, altHref, anchorB
       className={`sticky top-0 z-40 border-b bg-white/95 backdrop-blur transition-shadow ${scrolled ? "border-gray-200 shadow-sm" : "border-transparent"}`}
     >
       <div className="container-x flex h-[72px] items-center justify-between gap-4">
-        <Link href={`/${locale}`} className="shrink-0" aria-label="CHECK – inicio">
+        <Link href={`/${locale}`} className="shrink-0" aria-label={t.nav.home}>
           <Image src={logo.src} alt="CHECK" width={logo.width} height={logo.height} priority className="h-11 w-auto sm:h-12" />
         </Link>
 
-        <nav aria-label="Principal" className="hidden lg:block">
+        <nav aria-label={t.nav.mainNav} className="hidden lg:block">
           <ul className="flex items-center gap-7 text-sm font-semibold text-ink">
             {links.map((l) => (
               <li key={l.href}>
@@ -81,7 +83,7 @@ export default function Header({ locale, t, logo, whatsappHref, altHref, anchorB
             {other.toUpperCase()}
           </Link>
           <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="hidden h-11 items-center gap-2 rounded-full px-3 text-sm font-bold text-brand-600 hover:bg-brand-50 md:inline-flex">
-            <WhatsAppIcon /> <span className="hidden xl:inline">+1 (321) 888-6390</span>
+            <WhatsAppIcon /> <span className="hidden xl:inline">{phoneDisplay}</span>
           </a>
           {!quoteOnPage ? (
             <a href={`${anchorBase}#cotizar`} className="btn-lime hidden sm:inline-flex">{t.nav.quote}</a>
@@ -104,7 +106,7 @@ export default function Header({ locale, t, logo, whatsappHref, altHref, anchorB
 
       {open && (
         <div id="mobile-menu" className="fixed inset-x-0 top-[72px] bottom-0 z-50 overflow-y-auto bg-white lg:hidden">
-          <nav aria-label="Móvil" className="container-x py-6">
+          <nav aria-label={t.nav.mobileNav} className="container-x py-6">
             <ul className="divide-y divide-gray-100 text-lg font-semibold">
               {links.map((l) => (
                 <li key={l.href}>

@@ -49,7 +49,7 @@ export default async function CityPage({ params }: { params: Params }) {
       <section className="relative isolate overflow-hidden bg-brand-900 text-white">
         <HeroBackground image={site.images.hero || undefined} />
         <div className="container-x py-16 sm:py-24">
-          <nav aria-label="Breadcrumb" className="text-sm text-white/70">
+          <nav aria-label={t.nav.breadcrumb} className="text-sm text-white/70">
             <Link href={`/${locale}`} className="hover:text-lime-400">{t.city.breadcrumbHome}</Link> / <span>{city.name}</span>
           </nav>
           <h1 className="mt-4 max-w-3xl font-display text-4xl font-extrabold leading-tight sm:text-5xl">{seo.h1}</h1>
